@@ -37,7 +37,98 @@ Tingkat dukungan Zig terhadap berbagai target secara umum dibagi menjadi empat t
 - Compiler mampu menghasilkan kode assembly atau kode sumber C untuk target ini.
 
 ## Example
---
+###  code snipet 1 - Menampilkan Informasi Target Kompilasi
+
+Contoh untuk menggunakan modul `builtin` untuk mengetahui arsitektur dan sistem operasi target tempat program dikompilasi
+
+```
+const std = @import("std");
+const builtin = @import("builtin");
+
+pub fn main() void {
+    std.debug.print("Architecture: {s}\n", .{
+        @tagName(builtin.target.cpu.arch),
+    });
+
+    std.debug.print("Operating System: {s}\n", .{
+        @tagName(builtin.target.os.tag),
+    });
+
+    std.debug.print("Target ABI: {s}\n", .{
+        @tagName(builtin.target.abi),
+    });
+}
+```
+
+###  code snipet 2 - Menentukan Target Kompilasi
+
+Contoh menunjukkan proses kompilasi program untuk beberapa target berbeda
+
+Kompilasi untuk Linux x86_64
+
+```
+zig build-exe main.zig -target x86_64-linux
+```
+
+Kompilasi untuk Windows x86_64
+
+```
+zig build-exe main.zig -target x86_64-windows
+```
+
+Kompilasi untuk macOS ARM64
+
+```
+zig build-exe main.zig -target aarch64-macos
+```
+
+Kompilasi untuk FreeBSD ARM64
+
+```
+zig build-exe main.zig -target aarch64-freebsd
+```
+
+###  code snipet 3 - Melakukan Kompilasi Silang
+
+Zig mendukung kompilasi silang sehingga program dapat dikompilasi untuk platform yang berbeda dari sistem tempat compiler dijalankan
+
+Contoh membuat program untuk Linux
+
+```
+zig build-exe main.zig \
+    -target x86_64-linux \
+    -O ReleaseFast \
+    -femit-bin=main-linux
+```
+
+###  code snipet 4 - Menggunakan Fitur Berdasarkan Sistem Operasi
+
+Contoh untuk menentukan implementasi kode berdasarkan sistem operasi yang menjadi target
+
+```
+const std = @import("std");
+const builtin = @import("builtin");
+
+pub fn main() void {
+    if (builtin.target.os.tag == .windows) {
+        std.debug.print("Target platform: Windows\n", .{});
+    } else if (builtin.target.os.tag == .linux) {
+        std.debug.print("Target platform: Linux\n", .{});
+    } else if (builtin.target.os.tag == .macos) {
+        std.debug.print("Target platform: macOS\n", .{});
+    } else {
+        std.debug.print("Target platform lainnya\n", .{});
+    }
+}
+```
+
+###  code snipet 5 - Memeriksa Daftar Target Platform Zig
+
+Contoh untuk melihat bantuan perintah kompilasi
+
+```
+zig build-exe --help
+```
 
 ## Security and Privacy
 --
@@ -46,8 +137,6 @@ Tingkat dukungan Zig terhadap berbagai target secara umum dibagi menjadi empat t
 --
 
 ## Specifications
-
-### Persyaratan Versi
 
 Pustaka standar Zig menetapkan persyaratan versi minimum untuk beberapa sistem operasi yang didukung. Persyaratan tersebut juga berlaku terhadap kompiler Zig itu sendiri:
 
