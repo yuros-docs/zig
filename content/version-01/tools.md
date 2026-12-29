@@ -41,7 +41,124 @@ Perangkat khusus editor teks yang sebagian besar berfungsi untuk mendukung penyo
   - [Zig Fleet Plugin](https://plugins.jetbrains.com/plugin/26070-zig)
 
 ## Example
---
+###  code snipet 1 - Mengunduh dan Menjalankan ZLS
+
+Contoh proses mengunduh dan menjalankan ZLS melalui terminal.
+
+Mengunduh ZLS dari repositori resminya
+
+```
+git clone https://github.com/zigtools/zls.git
+```
+
+Masuk ke direktori ZLS
+
+```
+cd zls
+```
+
+Mengompilasi ZLS
+
+```
+zig build -Doptimize=ReleaseFast
+```
+
+Menjalankan ZLS
+
+```
+./zig-out/bin/zls
+```
+
+###  code snipet 2 - Mengaktifkan Dukungan Zig pada VS Code
+
+VS Code dapat digunakan untuk mengembangkan program Zig dengan memasang ekstensi vscode-zig. Ekstensi tersebut menyediakan dukungan bahasa dan integrasi dengan ZLS.
+
+```
+{
+    "zig.path": "zig",
+    "zig.zls.path": "zls",
+    "editor.formatOnSave": true,
+    "[zig]": {
+        "editor.defaultFormatter": "ziglang.vscode-zig"
+    }
+}
+```
+
+###  code snipet 3 - Menggunakan Fitur Language Server
+
+Setelah ZLS terhubung dengan editor yang mendukung LSP, pengembang dapat memperoleh fitur seperti code completion, hover information, dan go to definition.
+
+```
+const std = @import("std");
+
+fn calculate(a: i32, b: i32) i32 {
+    return a + b;
+}
+
+pub fn main() void {
+    const result = calculate(10, 20);
+
+    std.debug.print(
+        "Result: {}\n",
+        .{result},
+    );
+}
+```
+
+###  code snipet 4 -Mengaktifkan Penyorotan Sintaks pada Vim
+
+Vim menyediakan dukungan bahasa Zig melalui konfigurasi sintaks yang tersedia pada repositori zig.vim. Dukungan tersebut membantu editor mengenali elemen bahasa Zig ketika menampilkan kode.
+
+Contoh konfigurasi pada file .vimrc:
+
+Mengaktifkan filetype detection
+
+```
+filetype plugin indent on
+```
+
+Mengaktifkan syntax highlighting
+
+```
+syntax on
+```
+
+Mengatur file Zig sebagai tipe file Zig
+
+```
+autocmd BufRead,BufNewFile *.zig set filetype=zig
+```
+
+Mengatur indentasi
+
+```
+autocmd FileType zig setlocal shiftwidth=4
+autocmd FileType zig setlocal tabstop=4
+autocmd FileType zig setlocal expandtab
+```
+
+###  code snipet 5 - Memformat Kode Zig Menggunakan Zig Formatter
+
+Selain menggunakan fitur editor, Zig menyediakan formatter bawaan yang dapat digunakan untuk menjaga konsistensi penulisan kode.
+
+Memeriksa format kode
+
+```
+zig fmt --check main.zig
+```
+
+Memformat file Zig
+
+```
+zig fmt main.zig
+```
+
+Memformat seluruh file Zig dalam direktori
+
+
+```
+zig fmt .
+```
 
 ## Security and Privacy
 --
