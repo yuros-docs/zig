@@ -1261,7 +1261,6 @@ Sistem build ini juga secara khusus menyediakan dukungan untuk integrasi sistem.
 
 ## Example
 
-Conain of example of code
 
 ###  code snipet 1 - Pengaturan Keamanan Saat Program Berjalan
 
