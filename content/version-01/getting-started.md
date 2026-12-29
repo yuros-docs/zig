@@ -78,8 +78,6 @@ Sementara itu, bagi pengelola paket sistem yang ingin menyediakan Zig, tim penge
 
 ## Example
 
-Conain of example of code
-
 ### Code Snipet 1 - Cara Mengatur PATH di Windows untuk Seluruh Sistem
 
 Untuk mengatur `PATH` di Windows, jalankan kode berikut melalui PowerShell dengan hak akses administrator
@@ -223,7 +221,6 @@ Setelah berhasil menjalankan program pertama, ada beberapa hal yang bisa dilakuk
 
 ## Reference
 
-list of reference for documentation compilation, Use APA Style of citation
 - Zig Tools. (n.d.). _ZLS_. https://zigtools.org/zls/
 - Zig Software Foundation. (n.d.). _Tools_. https://ziglang.org/intro/tools/
 - Zig Software Foundation. (n.d.). _Zig Programming Language_. https://ziglang.org/intro/
