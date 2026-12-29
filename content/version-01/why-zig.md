@@ -102,7 +102,150 @@ Zig dapat diunduh melalui bagian unduhan. Zig menyediakan arsip biner untuk Linu
 - Menyediakan kompiler sumber daya Windows (_Windows resource compiler_).
 
 ## Example
---
+
+###  code snipet 1 - Alur Kontrol yang Eksplisit
+
+Zig tidak menggunakan operator yang dapat menjalankan fungsi tersembunyi melalui operator overloading. Setiap pemanggilan fungsi dituliskan secara eksplisit sehingga alur eksekusi program lebih mudah dipahami.
+
+```
+const std = @import("std");
+
+fn foo() void {
+    std.debug.print("Function foo called\n", .{});
+}
+
+fn bar() void {
+    std.debug.print("Function bar called\n", .{});
+}
+
+pub fn main() void {
+    const a: i32 = 10;
+    const b: i32 = 20;
+
+    const result = a + b;
+
+    std.debug.print("Result: {}\n", .{result});
+
+    foo();
+    bar();
+}
+```
+
+Pada contoh tersebut, pemanggilan foo() dan bar() terlihat secara langsung. Operator + juga digunakan untuk operasi penjumlahan tanpa menjalankan fungsi tersembunyi melalui operator overloading.
+
+###  code snipet 2 - Alokasi Memori Secara Eksplisit
+
+Zig tidak melakukan alokasi memori heap secara otomatis. Pengembang harus menentukan allocator yang digunakan ketika membutuhkan alokasi memori dinamis.
+
+```
+const std = @import("std");
+
+pub fn main() !void {
+    var arena = std.heap.ArenaAllocator.init(
+        std.heap.page_allocator,
+    );
+    defer arena.deinit();
+
+    const allocator = arena.allocator();
+
+    const message = try allocator.alloc(u8, 12);
+    defer allocator.free(message);
+
+    @memcpy(message, "Hello Zig!");
+
+    std.debug.print("{s}\n", .{message[0..10]});
+}
+```
+
+Pada contoh tersebut, ArenaAllocator digunakan untuk menyediakan alokasi memori. Penggunaan allocator dinyatakan secara eksplisit melalui parameter allocator, sehingga pengelolaan memori tidak dilakukan secara tersembunyi oleh bahasa.
+
+###  code snipet 3 - Menggunakan Debug Allocator
+
+Zig menyediakan debug allocator untuk membantu mendeteksi kesalahan pengelolaan memori, seperti kebocoran memori (memory leak) dan pembebasan memori lebih dari satu kali.
+
+```
+const std = @import("std");
+
+pub fn main() !void {
+    var debug_allocator: std.heap.DebugAllocator(.{}) = .init;
+    defer {
+        const status = debug_allocator.deinit();
+
+        if (status == .leak) {
+            std.debug.print(
+                "Memory leak detected!\n",
+                .{},
+            );
+        }
+    }
+
+    const allocator = debug_allocator.allocator();
+
+    const memory = try allocator.alloc(u8, 100);
+    defer allocator.free(memory);
+
+    @memset(memory, 0);
+
+    std.debug.print(
+        "Memory allocated and released successfully.\n",
+        .{},
+    );
+}
+```
+
+Contoh ini memperlihatkan penggunaan allocator khusus untuk membantu pemeriksaan keamanan memori. Ketika allocator dihentikan, Zig dapat memberikan informasi apabila ditemukan kebocoran memori.
+
+###  code snipet 4 - Program Tanpa Pustaka Standar
+
+Zig mendukung pembuatan program yang tidak menggunakan pustaka standar (standard library). Pendekatan ini memungkinkan pengembangan program untuk lingkungan freestanding dan bare metal.
+
+```
+const builtin = @import("builtin");
+
+export fn add(a: i32, b: i32) i32 {
+    return a + b;
+}
+
+export fn main() void {
+    _ = add(10, 20);
+}
+
+comptime {
+    if (builtin.target.os.tag == .freestanding) {
+        @export(&add, .{
+            .name = "add",
+        });
+    }
+}
+```
+
+Program tersebut menggunakan fitur bahasa Zig tanpa mengimpor std. Dengan demikian, kode dapat dikembangkan tanpa ketergantungan langsung terhadap pustaka standar Zig.
+
+###  code snipet 5 - Interoperabilitas dengan Bahasa C
+
+Zig mendukung interoperabilitas dengan bahasa C melalui C ABI. Fitur ini memungkinkan pengembang menggunakan fungsi dari pustaka C maupun mengintegrasikan kode Zig ke dalam proyek yang sudah ada.
+
+File: main.zig
+
+```
+const std = @import("std");
+
+extern "c" fn puts(
+    str: [*:0]const u8,
+) c_int;
+
+pub fn main() void {
+    _ = puts("Hello from Zig using C library!");
+}
+```
+
+Perintah kompilasi:
+
+```
+zig build-exe main.zig -lc
+```
+
+Pada contoh tersebut, fungsi puts() dari pustaka C dipanggil secara langsung menggunakan deklarasi extern "c". Opsi -lc digunakan untuk menautkan program dengan libc.
 
 ## Security and Privacy
 
