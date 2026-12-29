@@ -82,7 +82,6 @@ Sementara itu, bagi pengelola paket sistem yang ingin menyediakan Zig, tim penge
 
 Untuk mengatur `PATH` di Windows, jalankan kode berikut melalui PowerShell dengan hak akses administrator
 
-
 ```
 [Environment] ::SetEnvironmentVariabel(
    "Path",
